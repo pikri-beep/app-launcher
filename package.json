@@ -1,0 +1,13 @@
+{
+  "name": "app-center",
+  "version": "1.0.0",
+  "description": "Electron.js App Center launcher for managing local child applications.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}

@@ -103,10 +103,58 @@ async function init() {
     // Load initial mute state
     const muteStatus = await window.electronAPI.getMuteStatus('customNotif');
     updateMuteUI('customNotif', muteStatus.mute);
+
+    // Load initial volume boost state
+    const boostData = await window.electronAPI.getVolumeBoost();
+    updateBoosterUI(boostData.boostPercent || 100);
   } catch (error) {
     console.error('Failed to retrieve application status:', error);
   }
 }
+
+// Volume Booster Controls
+const boosterSlider = document.getElementById('booster-slider');
+const boosterValText = document.getElementById('booster-val-text');
+const boosterStatusText = document.getElementById('booster-status-text');
+const presetBtns = document.querySelectorAll('.preset-btn');
+
+function updateBoosterUI(boostVal) {
+  const boostPercent = parseInt(boostVal) || 100;
+  if (boosterSlider) boosterSlider.value = boostPercent;
+  if (boosterValText) boosterValText.textContent = `${boostPercent}%`;
+  if (boosterStatusText) {
+    if (boostPercent > 100) {
+      boosterStatusText.textContent = `${boostPercent}% Boosted ⚡`;
+    } else {
+      boosterStatusText.textContent = `100% Normal`;
+    }
+  }
+
+  presetBtns.forEach(btn => {
+    const b = parseInt(btn.getAttribute('data-boost'));
+    if (b === boostPercent) {
+      btn.classList.add('active');
+    } else {
+      btn.classList.remove('active');
+    }
+  });
+}
+
+if (boosterSlider) {
+  boosterSlider.addEventListener('input', (e) => {
+    const val = e.target.value;
+    updateBoosterUI(val);
+    window.electronAPI.setVolumeBoost(val);
+  });
+}
+
+presetBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.getAttribute('data-boost');
+    updateBoosterUI(val);
+    window.electronAPI.setVolumeBoost(val);
+  });
+});
 
 // Event Listeners for Start Buttons
 for (const key in apps) {

@@ -11,5 +11,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   closeWindow: () => ipcRenderer.send('window-close'),
   setMuteStatus: (appKey, isMuted) => ipcRenderer.invoke('set-mute-status', appKey, isMuted),
   getMuteStatus: (appKey) => ipcRenderer.invoke('get-mute-status', appKey),
+  setVolumeBoost: (boostVal) => ipcRenderer.invoke('set-volume-boost', boostVal),
+  getVolumeBoost: () => ipcRenderer.invoke('get-volume-boost'),
 });
 

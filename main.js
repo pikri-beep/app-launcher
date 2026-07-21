@@ -382,6 +382,31 @@ ipcMain.handle('get-mute-status', async (event, appKey) => {
   return { success: true, mute: false };
 });
 
+ipcMain.handle('set-volume-boost', async (event, boostVal) => {
+  try {
+    const boostPath = 'D:\\audioplayer\\volume_boost.json';
+    const boostPercent = Math.min(500, Math.max(100, parseInt(boostVal) || 100));
+    fs.writeFileSync(boostPath, JSON.stringify({ boostPercent }, null, 2));
+    return { success: true, boostPercent };
+  } catch (e) {
+    console.error('Failed to set volume boost:', e);
+    return { success: false, error: e.message };
+  }
+});
+
+ipcMain.handle('get-volume-boost', async () => {
+  try {
+    const boostPath = 'D:\\audioplayer\\volume_boost.json';
+    if (fs.existsSync(boostPath)) {
+      const data = JSON.parse(fs.readFileSync(boostPath, 'utf8'));
+      return { success: true, boostPercent: data.boostPercent || 100 };
+    }
+  } catch (e) {
+    console.error('Failed to read volume boost:', e);
+  }
+  return { success: true, boostPercent: 100 };
+});
+
 
 // App Lifecycle
 app.whenReady().then(() => {

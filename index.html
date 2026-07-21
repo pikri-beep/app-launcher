@@ -162,6 +162,46 @@
         </div>
       </section>
 
+      <!-- Volume Booster 500% Card -->
+      <section class="app-card" id="card-volumeBooster">
+        <div class="card-header">
+          <div class="app-info">
+            <div class="app-icon-wrapper booster-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                <path d="M22 2l-4 4" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="app-name">Volume Booster 500%</h2>
+              <span class="app-path">Master Audio Amplifier</span>
+            </div>
+          </div>
+          <div class="status-badge running" id="booster-status-badge">
+            <span class="status-dot"></span>
+            <span class="status-text" id="booster-status-text">100% Normal</span>
+          </div>
+        </div>
+
+        <div class="booster-body">
+          <div class="booster-display">
+            <span class="booster-label">Amplifier Gain Level:</span>
+            <span class="booster-val" id="booster-val-text">100%</span>
+          </div>
+          
+          <input type="range" id="booster-slider" class="booster-slider" min="100" max="500" value="100" step="5">
+          
+          <div class="booster-presets">
+            <button class="preset-btn active" data-boost="100">100%</button>
+            <button class="preset-btn" data-boost="200">200%</button>
+            <button class="preset-btn" data-boost="300">300%</button>
+            <button class="preset-btn preset-max" data-boost="500">⚡ 500% MAX</button>
+          </div>
+        </div>
+      </section>
+
     </main>
 
     <footer class="main-footer">

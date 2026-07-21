@@ -479,6 +479,81 @@ body {
   background: rgba(255, 255, 255, 0.2);
 }
 
+/* Volume Booster 500% Card Styles */
+.booster-icon {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.booster-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.booster-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.booster-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.booster-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f59e0b;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+.booster-slider {
+  width: 100%;
+  accent-color: #f59e0b;
+  height: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.booster-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.preset-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.preset-btn.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-color: #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+}
+
+.preset-btn.preset-max {
+  font-weight: 700;
+}
+
 /* Footer */
 .main-footer {
   margin-top: 32px;

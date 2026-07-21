@@ -162,8 +162,8 @@
         </div>
       </section>
 
-      <!-- Volume Booster 500% Card -->
-      <section class="app-card" id="card-volumeBooster">
+      <!-- System Volume Booster 500% Card -->
+      <section class="app-card" id="card-systemBooster">
         <div class="card-header">
           <div class="app-info">
             <div class="app-icon-wrapper booster-icon">
@@ -175,19 +175,40 @@
               </svg>
             </div>
             <div>
-              <h2 class="app-name">Volume Booster 500%</h2>
-              <span class="app-path">Master Audio Amplifier</span>
+              <h2 class="app-name">System Volume Booster 500%</h2>
+              <span class="app-path">D:\system-booster</span>
             </div>
           </div>
-          <div class="status-badge running" id="booster-status-badge">
+          <div class="status-badge stopped" id="status-badge-systemBooster">
             <span class="status-dot"></span>
-            <span class="status-text" id="booster-status-text">100% Normal</span>
+            <span class="status-text">Stopped</span>
           </div>
+        </div>
+
+        <div class="card-controls">
+          <button class="btn btn-start" id="btn-start-systemBooster">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Start
+          </button>
+          <button class="btn btn-stop" id="btn-stop-systemBooster" disabled>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+            </svg>
+            Stop
+          </button>
+          <button class="btn btn-clear" id="btn-clear-systemBooster" title="Clear logs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+            </svg>
+          </button>
         </div>
 
         <div class="booster-body">
           <div class="booster-display">
-            <span class="booster-label">Amplifier Gain Level:</span>
+            <span class="booster-label">Laptop System Gain Level:</span>
             <span class="booster-val" id="booster-val-text">100%</span>
           </div>
           
@@ -198,6 +219,16 @@
             <button class="preset-btn" data-boost="200">200%</button>
             <button class="preset-btn" data-boost="300">300%</button>
             <button class="preset-btn preset-max" data-boost="500">⚡ 500% MAX</button>
+          </div>
+        </div>
+
+        <div class="console-wrapper">
+          <div class="console-header">
+            <span>Terminal Output</span>
+            <span class="pid-tag" id="pid-tag-systemBooster">PID: --</span>
+          </div>
+          <div class="console-body" id="console-systemBooster">
+            <div class="console-line system-msg">Console ready. Click Start to launch system volume booster.</div>
           </div>
         </div>
       </section>

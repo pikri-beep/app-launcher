@@ -29,6 +29,15 @@ const childProcesses = {
     process: null,
     pid: null,
     status: 'stopped', // 'stopped', 'starting', 'running'
+  },
+  systemBooster: {
+    name: 'System Volume Booster',
+    cwd: 'D:\\system-booster',
+    command: 'python',
+    args: ['booster.py'],
+    process: null,
+    pid: null,
+    status: 'stopped', // 'stopped', 'starting', 'running'
   }
 };
 

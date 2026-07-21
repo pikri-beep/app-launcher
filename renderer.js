@@ -16,6 +16,14 @@ const apps = {
     badge: document.getElementById('status-badge-customNotif'),
     console: document.getElementById('console-customNotif'),
     pidTag: document.getElementById('pid-tag-customNotif'),
+  },
+  systemBooster: {
+    btnStart: document.getElementById('btn-start-systemBooster'),
+    btnStop: document.getElementById('btn-stop-systemBooster'),
+    btnClear: document.getElementById('btn-clear-systemBooster'),
+    badge: document.getElementById('status-badge-systemBooster'),
+    console: document.getElementById('console-systemBooster'),
+    pidTag: document.getElementById('pid-tag-systemBooster'),
   }
 };
 
